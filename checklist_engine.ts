@@ -103,8 +103,8 @@ export interface UiStrings {
 	darkCautionGroup: string;
 	alertReviewOverdue: (days: number, limit: number) => string;
 	alertReviewMissing: string;
-	alertTestExpired: (date: string) => string;
-	alertResumePending: string;
+	alertTestExpired: (date: string, snippet?: string) => string;
+	alertResumePending: (snippet?: string) => string;
 	setLanguageName: string;
 	setLanguageDesc: string;
 	setProcessFolderName: string;
@@ -168,8 +168,10 @@ const STRINGS_EN: UiStrings = {
 	darkCautionGroup: "CAUTION — REVIEW / FOLLOW-UP DUE",
 	alertReviewOverdue: (days, limit) => `Review overdue by ${days}d (cycle: ${limit}d)`,
 	alertReviewMissing: "Missing last review date",
-	alertTestExpired: (d) => `Temporary [TEST] expired on ${d}`,
-	alertResumePending: "Pending [TO RESUME] item in IN PROGRESS",
+	alertTestExpired: (d, snippet) =>
+		snippet ? `Expired [TEST] (${d}): ${snippet}` : `Temporary [TEST] expired on ${d}`,
+	alertResumePending: (snippet) =>
+		snippet ? `[TO RESUME] ${snippet}` : "Pending [TO RESUME] item in IN PROGRESS",
 	setLanguageName: "Interface language",
 	setLanguageDesc: "Auto follows Obsidian's language setting.",
 	setProcessFolderName: "Procedures folder (optional)",
@@ -237,8 +239,10 @@ const STRINGS_FR: UiStrings = {
 	darkCautionGroup: "CAUTION — REVUE / SUIVI À TRAITER",
 	alertReviewOverdue: (days, limit) => `Revue dépassée de ${days} j (cycle : ${limit} j)`,
 	alertReviewMissing: "Date de dernière revue absente",
-	alertTestExpired: (d) => `Essai [TEST] arrivé à échéance le ${d}`,
-	alertResumePending: "Point [À REPRENDRE] en attente dans EN COURS",
+	alertTestExpired: (d, snippet) =>
+		snippet ? `[TEST] expiré (${d}) : ${snippet}` : `Essai [TEST] arrivé à échéance le ${d}`,
+	alertResumePending: (snippet) =>
+		snippet ? `[À REPRENDRE] ${snippet}` : "Point [À REPRENDRE] en attente dans EN COURS",
 	setLanguageName: "Langue de l'interface",
 	setLanguageDesc: "Auto suit la langue configurée dans Obsidian.",
 	setProcessFolderName: "Dossier des procédures (optionnel)",
@@ -591,6 +595,14 @@ export function evaluateDarkCockpitAlerts(
 
 		// 2. Check expired [TEST] and pending [À REPRENDRE] in EN COURS
 		for (const notice of parsed.inProgressNotices) {
+			const cleanSnippet = notice.raw
+				.replace(/\[(?:TEST[^\]]*|À REPRENDRE|A REPRENDRE|TO RESUME)\]/gi, "")
+				.replace(/^[\s:–—-]+/, "")
+				.replace(/\s+/g, " ")
+				.trim();
+			const snippet =
+				cleanSnippet.length > 110 ? cleanSnippet.slice(0, 107) + "..." : cleanSnippet;
+
 			if (notice.tag === "TEST" && notice.isExpired && notice.testEndDate) {
 				alerts.push({
 					severity: "CAUTION",
@@ -598,7 +610,7 @@ export function evaluateDarkCockpitAlerts(
 					filePath,
 					fileName,
 					docType: parsed.docType,
-					detail: strings.alertTestExpired(notice.testEndDate),
+					detail: strings.alertTestExpired(notice.testEndDate, snippet || undefined),
 				});
 			} else if (notice.tag === "A_REPRENDRE") {
 				alerts.push({
@@ -607,7 +619,7 @@ export function evaluateDarkCockpitAlerts(
 					filePath,
 					fileName,
 					docType: parsed.docType,
-					detail: strings.alertResumePending,
+					detail: strings.alertResumePending(snippet || undefined),
 				});
 			}
 		}

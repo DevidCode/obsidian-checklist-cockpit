@@ -7,6 +7,30 @@ export interface ReleaseNoteContent {
 }
 
 export const RELEASE_NOTES: Record<string, { en: ReleaseNoteContent; fr: ReleaseNoteContent }> = {
+	"1.0.1": {
+		en: {
+			benefits: [
+				"Immediately distinguish multiple pending items inside the same procedure without opening the note first.",
+			],
+			howTo: [
+				"Open the Dark Cockpit panel and click Refresh: each pending [TO RESUME] or expired [TEST] alert now displays the exact summary text from your IN PROGRESS section.",
+			],
+			summary: [
+				"Dark Cockpit now shows the real item text for [TO RESUME] / [À REPRENDRE] and expired [TEST] notices instead of a generic label (#1)",
+			],
+		},
+		fr: {
+			benefits: [
+				"Distinguez immédiatement plusieurs points en attente dans une même fiche sans avoir besoin de l'ouvrir au préalable.",
+			],
+			howTo: [
+				"Ouvrez le panneau Dark Cockpit et cliquez sur Actualiser : chaque alerte [À REPRENDRE] ou [TEST] expiré affiche désormais le texte exact de votre ligne EN COURS.",
+			],
+			summary: [
+				"Dark Cockpit affiche désormais le texte réel de chaque point [À REPRENDRE] et [TEST] expiré au lieu d'un libellé générique (#1)",
+			],
+		},
+	},
 	"1.0.0": {
 		en: {
 			benefits: [
