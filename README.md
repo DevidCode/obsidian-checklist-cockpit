@@ -8,9 +8,11 @@ Run reusable checklists and runbooks **without modifying your Markdown checkboxe
 
 ![Checklist Cockpit animated demo: Electronic Checklist Runner, DEP anomaly handoff, and Dark Cockpit panel](docs/demo-checklist-cockpit.gif)
 
-**Full HD video walkthroughs (with voiceover & subtitles):** [Watch in English (1 min 40 s)](docs/checklist-cockpit-trailer-en.mp4) · [Regarder en français (1 min 31 s)](docs/checklist-cockpit-trailer-fr.mp4)
-
 **Install:** Available directly in **Obsidian -> Settings -> Community plugins -> Browse -> Checklist Cockpit** ([Obsidian Community Directory](https://community.obsidian.md/plugins/checklist-cockpit)).
+
+## Video Walkthrough (English — 1 min 40 s)
+
+https://github.com/user-attachments/assets/41a502eb-fd4c-4a51-bf5e-5ef870b021e5
 
 ## Why
 
@@ -85,9 +87,11 @@ Run `Checklist Cockpit: Open Dark Cockpit review panel` (or click the ribbon ico
 
 Un **exécuteur de checklists et procédures (Electronic Checklist)** pour Obsidian, inspiré directement des standards de l'aviation (**Airbus ECAM / Boeing ECL**, **NASA**, **EASA CS 25.1322**, **EASA Part-145 145.A.45**).
 
-**Vidéo de présentation Full HD (avec voix off et sous-titres) :** [Regarder en français (1 min 31 s)](docs/checklist-cockpit-trailer-fr.mp4) · [Watch in English (1 min 40 s)](docs/checklist-cockpit-trailer-en.mp4)
-
 **Installation :** Disponible dans **Obsidian -> Paramètres -> Plugins communautaires -> Parcourir -> Checklist Cockpit** ([Fiche officielle Obsidian](https://community.obsidian.md/plugins/checklist-cockpit)).
+
+## Vidéo de présentation (Français — 1 min 31 s)
+
+https://github.com/user-attachments/assets/f3def45f-c01f-4149-b4ac-181d09bb459a
 
 ## Pourquoi
 
