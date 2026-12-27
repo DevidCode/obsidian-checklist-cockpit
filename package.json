@@ -1,0 +1,26 @@
+{
+	"name": "obsidian-checklist-cockpit",
+	"version": "1.0.0",
+	"description": "Aviation-inspired Electronic Checklist & SOP runner for Obsidian.",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+	},
+	"keywords": [
+		"obsidian",
+		"checklist",
+		"sop",
+		"runbook",
+		"aviation"
+	],
+	"author": "DevidCode",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^20.12.7",
+		"esbuild": "0.20.2",
+		"obsidian": "latest",
+		"tslib": "2.4.0",
+		"typescript": "5.4.5"
+	}
+}
