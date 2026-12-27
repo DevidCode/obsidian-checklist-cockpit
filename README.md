@@ -6,7 +6,7 @@ An **aviation-inspired Electronic Checklist & Standard Operating Procedure (SOP)
 
 Run reusable checklists and runbooks **without modifying your Markdown checkboxes** (zero pollution, zero conflict with Obsidian Tasks), handle deviations cleanly, and keep your procedures current with a quiet **Dark Cockpit** review panel.
 
-![Checklist Cockpit: Electronic Checklist Runner and Dark Cockpit Review Panel](docs/demo-checklist-cockpit.png)
+![Checklist Cockpit animated demo: Electronic Checklist Runner, DEP anomaly handoff, and Dark Cockpit panel](docs/demo-checklist-cockpit.gif)
 
 ## Why
 
