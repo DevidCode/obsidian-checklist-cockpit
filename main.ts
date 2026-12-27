@@ -9,6 +9,7 @@ import {
 	Setting,
 	TFile,
 	WorkspaceLeaf,
+	getLanguage,
 	normalizePath,
 } from "obsidian";
 import {
@@ -60,7 +61,7 @@ const DEFAULT_SETTINGS: ChecklistCockpitSettings = {
 
 function getObsidianLocale(): string {
 	try {
-		return window.localStorage.getItem("language") ?? navigator.language ?? "en";
+		return getLanguage() || "en";
 	} catch {
 		return "en";
 	}
@@ -158,7 +159,7 @@ export default class ChecklistCockpitPlugin extends Plugin {
 			leaf = this.app.workspace.getLeaf("split");
 			await leaf.setViewState({ type: VIEW_TYPE_RUNNER, active: true });
 		}
-		this.app.workspace.revealLeaf(leaf);
+		await this.app.workspace.revealLeaf(leaf);
 		const view = leaf.view;
 		if (view instanceof ChecklistRunnerView) {
 			await view.loadFile(file);
@@ -184,7 +185,7 @@ export default class ChecklistCockpitPlugin extends Plugin {
 			}
 		}
 		if (leaf) {
-			this.app.workspace.revealLeaf(leaf);
+			await this.app.workspace.revealLeaf(leaf);
 			if (leaf.view instanceof DarkCockpitView) {
 				await leaf.view.refresh();
 			}
@@ -614,9 +615,11 @@ class ChecklistRunnerView extends ItemView {
 			cls: "ecl-btn mod-cta",
 			text: s.btnCompleteLog,
 		});
-		closeBtn.addEventListener("click", async () => {
-			await this.plugin.closeChecklistRun(file, doc, this.statuses);
-			await this.loadFile(file);
+		closeBtn.addEventListener("click", () => {
+			void (async () => {
+				await this.plugin.closeChecklistRun(file, doc, this.statuses);
+				await this.loadFile(file);
+			})();
 		});
 
 		const rightBtns = footer.createDiv({ cls: "ecl-footer-group" });
