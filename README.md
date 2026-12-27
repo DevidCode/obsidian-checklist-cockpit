@@ -8,6 +8,10 @@ Run reusable checklists and runbooks **without modifying your Markdown checkboxe
 
 ![Checklist Cockpit animated demo: Electronic Checklist Runner, DEP anomaly handoff, and Dark Cockpit panel](docs/demo-checklist-cockpit.gif)
 
+**Full HD video walkthroughs (with voiceover & subtitles):** [Watch in English (1 min 40 s)](docs/checklist-cockpit-trailer-en.mp4) · [Regarder en français (1 min 31 s)](docs/checklist-cockpit-trailer-fr.mp4)
+
+**Install:** Available directly in **Obsidian -> Settings -> Community plugins -> Browse -> Checklist Cockpit** ([Obsidian Community Directory](https://community.obsidian.md/plugins/checklist-cockpit)).
+
 ## Why
 
 In Markdown, checking off items in a reusable SOP or routine checklist modifies the file itself — forcing messy workarounds (reset plugins, duplicated template files, or polluted Tasks queries). And procedures slowly go stale without anyone noticing.
@@ -80,6 +84,10 @@ Run `Checklist Cockpit: Open Dark Cockpit review panel` (or click the ribbon ico
 > La version anglaise est en haut de ce fichier -> [go to English version](#checklist-cockpit)
 
 Un **exécuteur de checklists et procédures (Electronic Checklist)** pour Obsidian, inspiré directement des standards de l'aviation (**Airbus ECAM / Boeing ECL**, **NASA**, **EASA CS 25.1322**, **EASA Part-145 145.A.45**).
+
+**Vidéo de présentation Full HD (avec voix off et sous-titres) :** [Regarder en français (1 min 31 s)](docs/checklist-cockpit-trailer-fr.mp4) · [Watch in English (1 min 40 s)](docs/checklist-cockpit-trailer-en.mp4)
+
+**Installation :** Disponible dans **Obsidian -> Paramètres -> Plugins communautaires -> Parcourir -> Checklist Cockpit** ([Fiche officielle Obsidian](https://community.obsidian.md/plugins/checklist-cockpit)).
 
 ## Pourquoi
 
