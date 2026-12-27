@@ -12,6 +12,8 @@ Run reusable checklists and runbooks **without modifying your Markdown checkboxe
 
 ## Video Walkthrough (English — 1 min 40 s)
 
+Watch directly below or [open on YouTube](https://youtu.be/d1oDpMQwLNA) ([Version française sur YouTube](https://youtu.be/uwtIZC5ULuI)):
+
 https://github.com/user-attachments/assets/41a502eb-fd4c-4a51-bf5e-5ef870b021e5
 
 ## Why
@@ -90,6 +92,8 @@ Un **exécuteur de checklists et procédures (Electronic Checklist)** pour Obsid
 **Installation :** Disponible dans **Obsidian -> Paramètres -> Plugins communautaires -> Parcourir -> Checklist Cockpit** ([Fiche officielle Obsidian](https://community.obsidian.md/plugins/checklist-cockpit)).
 
 ## Vidéo de présentation (Français — 1 min 31 s)
+
+Regarder directement ci-dessous ou [ouvrir sur YouTube](https://youtu.be/uwtIZC5ULuI) ([English version on YouTube](https://youtu.be/d1oDpMQwLNA)) :
 
 https://github.com/user-attachments/assets/f3def45f-c01f-4149-b4ac-181d09bb459a
 
