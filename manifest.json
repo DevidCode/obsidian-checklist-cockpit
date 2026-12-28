@@ -1,7 +1,7 @@
 {
 	"id": "checklist-cockpit",
 	"name": "Checklist Cockpit",
-	"version": "1.0.4",
+	"version": "1.0.5",
 	"minAppVersion": "1.8.7",
 	"description": "Aviation-inspired Electronic Checklist & SOP runner with Challenge-Response display, anomaly handling, and Dark Cockpit review tracking.",
 	"author": "DevidCode",

@@ -298,8 +298,14 @@ export function formatTimestampLocal(d: Date): string {
 	return `${formatDateYmd(d)} ${hh}:${mm}`;
 }
 
+function asTrimmedString(raw: unknown): string {
+	return typeof raw === "string" || typeof raw === "number" || typeof raw === "boolean"
+		? String(raw).trim()
+		: "";
+}
+
 export function normalizeDocType(rawType: unknown, fileName = ""): DocType {
-	const s = String(rawType ?? "").trim().toUpperCase();
+	const s = asTrimmedString(rawType).toUpperCase();
 	if (s === "CHK" || s === "CHECKLIST") return "CHK";
 	if (s === "SOP" || s === "PROCEDURE" || s === "RUNBOOK") return "SOP";
 	if (s === "DEP" || s === "TROUBLESHOOTING" || s === "QRH") return "DEP";
@@ -314,7 +320,7 @@ export function normalizeDocType(rawType: unknown, fileName = ""): DocType {
 }
 
 export function normalizeMode(rawMode: unknown, docType: DocType): ExecutionMode {
-	const s = String(rawMode ?? "").trim().toLowerCase();
+	const s = asTrimmedString(rawMode).toLowerCase();
 	if (s.includes("lire") || s.includes("read")) return "read-do";
 	if (s.includes("faire-verifier") || s.includes("do-verify")) return "do-verify";
 	return docType === "SOP" || docType === "DEP" ? "read-do" : "do-verify";
@@ -325,7 +331,7 @@ export function parseReviewDate(raw: unknown): string | null {
 	if (raw instanceof Date && !Number.isNaN(raw.getTime())) {
 		return formatDateYmd(raw);
 	}
-	const s = String(raw).trim();
+	const s = asTrimmedString(raw);
 	const iso = s.match(/^(\d{4}-\d{2}-\d{2})/);
 	if (iso) return iso[1];
 	const fr = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
@@ -335,7 +341,7 @@ export function parseReviewDate(raw: unknown): string | null {
 
 function cleanWikiTarget(raw: unknown): string | null {
 	if (!raw) return null;
-	const s = String(raw).trim();
+	const s = asTrimmedString(raw);
 	if (!s || s === "(Aucune)" || s === "(None)" || s === "—") return null;
 	const m = s.match(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/);
 	return m ? m[1].trim() : s;
@@ -388,9 +394,9 @@ export function parseChecklistDocument(
 ): ParsedChecklistDoc {
 	const docType = normalizeDocType(frontmatter.type, fileBasename);
 	const mode = normalizeMode(frontmatter.mode, docType);
-	const status = String(frontmatter.statut ?? frontmatter.status ?? "actif").trim().toLowerCase();
-	const version = String(frontmatter.version ?? "").trim();
-	const domain = String(frontmatter.domaine ?? frontmatter.domain ?? "").trim();
+	const status = (asTrimmedString(frontmatter.statut ?? frontmatter.status) || "actif").toLowerCase();
+	const version = asTrimmedString(frontmatter.version);
+	const domain = asTrimmedString(frontmatter.domaine ?? frontmatter.domain);
 	const lastReviewed = parseReviewDate(frontmatter.derniere_revue ?? frontmatter.last_reviewed);
 
 	const rawCycle = frontmatter.review_days ?? frontmatter.cycle_revue;

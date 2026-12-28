@@ -12,6 +12,7 @@ import {
 	WorkspaceLeaf,
 	getLanguage,
 	normalizePath,
+	requireApiVersion,
 } from "obsidian";
 import {
 	DarkCockpitAlert,
@@ -828,14 +829,16 @@ class ChecklistCockpitSettingTab extends PluginSettingTab {
 
 	async setControlValue(key: string, value: unknown): Promise<void> {
 		if (key === "processFolder" || key === "executionLogPath") {
-			this.plugin.settings[key] = String(value ?? "").trim();
+			this.plugin.settings[key] = typeof value === "string" ? value.trim() : "";
 		} else {
 			(this.plugin.settings as unknown as Record<string, unknown>)[key] = value;
 		}
 		await this.plugin.saveSettings();
 		if (key === "language") {
 			await this.plugin.refreshDarkCockpitViews();
-			this.update();
+			if (requireApiVersion("1.13.0")) {
+				this.update();
+			}
 		}
 	}
 
