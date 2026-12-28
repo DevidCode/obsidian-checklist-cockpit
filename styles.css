@@ -411,18 +411,19 @@
 	align-items: center;
 	gap: 10px 14px;
 }
-.ecl-whatsnew-kofi-btn {
+.ecl-whatsnew-modal .ecl-whatsnew-support-actions a.ecl-whatsnew-kofi-btn,
+.ecl-whatsnew-modal .ecl-whatsnew-support-actions a.ecl-whatsnew-kofi-btn:hover {
 	display: inline-flex;
 	align-items: center;
 	padding: 6px 14px;
 	border-radius: 999px;
 	background: #2faee0;
-	color: #ffffff !important;
+	color: #ffffff;
 	font-weight: 600;
 	font-size: 0.9em;
-	text-decoration: none !important;
+	text-decoration: none;
 }
-.ecl-whatsnew-kofi-btn:hover {
+.ecl-whatsnew-modal .ecl-whatsnew-support-actions a.ecl-whatsnew-kofi-btn:hover {
 	filter: brightness(1.08);
 }
 .ecl-whatsnew-secondary-link {

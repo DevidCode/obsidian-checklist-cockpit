@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-checklist-cockpit",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"description": "Aviation-inspired Electronic Checklist & SOP runner for Obsidian.",
 	"main": "main.js",
 	"scripts": {

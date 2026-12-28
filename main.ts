@@ -7,6 +7,7 @@ import {
 	Plugin,
 	PluginSettingTab,
 	Setting,
+	SettingDefinitionItem,
 	TFile,
 	WorkspaceLeaf,
 	getLanguage,
@@ -821,7 +822,121 @@ class ChecklistCockpitSettingTab extends PluginSettingTab {
 		super(app, plugin);
 	}
 
+	getControlValue(key: string): unknown {
+		return this.plugin.settings[key as keyof ChecklistCockpitSettings];
+	}
+
+	async setControlValue(key: string, value: unknown): Promise<void> {
+		if (key === "processFolder" || key === "executionLogPath") {
+			this.plugin.settings[key] = String(value ?? "").trim();
+		} else {
+			(this.plugin.settings as unknown as Record<string, unknown>)[key] = value;
+		}
+		await this.plugin.saveSettings();
+		if (key === "language") {
+			await this.plugin.refreshDarkCockpitViews();
+			this.update();
+		}
+	}
+
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		const s = this.plugin.getStrings();
+		return [
+			{
+				name: s.setLanguageName,
+				desc: s.setLanguageDesc,
+				control: {
+					type: "dropdown",
+					key: "language",
+					options: {
+						auto: "Auto (Obsidian)",
+						en: "English",
+						fr: "Français",
+					},
+				},
+			},
+			{
+				name: s.setProcessFolderName,
+				desc: s.setProcessFolderDesc,
+				control: {
+					type: "text",
+					key: "processFolder",
+					placeholder: "00_Process",
+				},
+			},
+			{
+				name: s.setDepDaysName,
+				desc: s.setDepDaysDesc,
+				control: {
+					type: "number",
+					key: "depReviewDays",
+					min: 0,
+					defaultValue: DEFAULT_SETTINGS.depReviewDays,
+				},
+			},
+			{
+				name: s.setChkDaysName,
+				desc: s.setChkDaysDesc,
+				control: {
+					type: "number",
+					key: "chkReviewDays",
+					min: 0,
+					defaultValue: DEFAULT_SETTINGS.chkReviewDays,
+				},
+			},
+			{
+				name: s.setSopDaysName,
+				desc: s.setSopDaysDesc,
+				control: {
+					type: "number",
+					key: "sopReviewDays",
+					min: 0,
+					defaultValue: DEFAULT_SETTINGS.sopReviewDays,
+				},
+			},
+			{
+				name: s.setRefDaysName,
+				desc: s.setRefDaysDesc,
+				control: {
+					type: "number",
+					key: "refReviewDays",
+					min: 0,
+					defaultValue: DEFAULT_SETTINGS.refReviewDays,
+				},
+			},
+			{
+				name: s.setUpdateReviewName,
+				desc: s.setUpdateReviewDesc,
+				control: {
+					type: "toggle",
+					key: "updateReviewDateOnClose",
+				},
+			},
+			{
+				name: s.setLogPathName,
+				desc: s.setLogPathDesc,
+				control: {
+					type: "text",
+					key: "executionLogPath",
+					placeholder: "00_Process/LOG - Executions.md",
+				},
+			},
+			{
+				name: s.setShowReleaseNotesName,
+				desc: s.setShowReleaseNotesDesc,
+				control: {
+					type: "toggle",
+					key: "showReleaseNotes",
+				},
+			},
+		];
+	}
+
 	display(): void {
+		this.renderLegacy();
+	}
+
+	private renderLegacy(): void {
 		const { containerEl } = this;
 		containerEl.empty();
 		const s = this.plugin.getStrings();
@@ -839,7 +954,7 @@ class ChecklistCockpitSettingTab extends PluginSettingTab {
 						this.plugin.settings.language = v as UiLanguage;
 						await this.plugin.saveSettings();
 						await this.plugin.refreshDarkCockpitViews();
-						this.display();
+						this.renderLegacy();
 					})
 			);
 
